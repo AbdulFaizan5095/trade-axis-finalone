@@ -1,0 +1,211 @@
+/* frontend/src/index.css */
+@import "tailwindcss";
+
+/* ===== MT5-inspired Theme ===== */
+:root {
+  --mt5-bg: #1b1f2a;
+  --mt5-panel: #202636;
+  --mt5-panel2: #1f2433;
+  --mt5-border: #2d3446;
+  --mt5-text: #d7dde8;
+  --mt5-muted: #9aa4b2;
+
+  --mt5-blue: #4a90e2;
+  --mt5-green: #00c853;
+  --mt5-red: #ff5252;
+  --mt5-yellow: #ffd54f;
+}
+
+/* ✅ Light theme overrides */
+:root[data-theme="light"] {
+  --mt5-bg: #f6f7fb;
+  --mt5-panel: #ffffff;
+  --mt5-panel2: #f1f5f9;
+  --mt5-border: #e2e8f0;
+  --mt5-text: #0f172a;
+  --mt5-muted: #475569;
+
+  --mt5-blue: #2962ff;
+  --mt5-green: #16a34a;
+  --mt5-red: #dc2626;
+  --mt5-yellow: #ca8a04;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: Segoe UI, Tahoma, Arial, sans-serif;
+  background: var(--mt5-bg);
+  color: var(--mt5-text);
+  font-size: 16px;                    /* ✅ was 14px → 16px */
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;     /* ✅ prevent iOS auto-zoom */
+}
+
+/* ───── Headings ───── */
+h1, h2, h3, h4, h5, h6 { font-weight: 600; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+/* ───── Scrollbar ───── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: var(--mt5-panel); }
+::-webkit-scrollbar-thumb  { background: var(--mt5-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3a425a; }
+
+/* ───── Theme helpers ───── */
+.mt5-bg    { background: var(--mt5-bg); }
+.mt5-panel { background: var(--mt5-panel); }
+.mt5-panel2{ background: var(--mt5-panel2); }
+.mt5-border{ border-color: var(--mt5-border); }
+.mt5-text  { color: var(--mt5-text); }
+.mt5-muted { color: var(--mt5-muted); }
+
+.text-profit { color: var(--mt5-green); }
+.text-loss   { color: var(--mt5-red); }
+.text-accent { color: var(--mt5-blue); }
+
+.text-green-500    { color: var(--mt5-green); }
+.text-red-500      { color: var(--mt5-red); }
+.bg-green-500\/20  { background-color: rgba(0, 200, 83, 0.18); }
+.bg-red-500\/20    { background-color: rgba(255, 82, 82, 0.18); }
+
+/* ───── Inputs ───── */
+input, select, textarea, button {
+  font-size: 16px;       /* ✅ was 14px → prevents iOS zoom on focus */
+}
+
+/* ───── Mobile-specific ───── */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;     /* ✅ consistent mobile base */
+  }
+
+  input, select, textarea {
+    font-size: 16px !important;
+    padding: 10px 12px;  /* ✅ bigger touch targets */
+  }
+
+  button {
+    font-size: 16px !important;
+    min-height: 44px;    /* ✅ Apple HIG min tap target */
+    padding: 10px 16px;
+  }
+
+  /* ✅ Larger prices & key numbers on mobile */
+  .price-display,
+  .pnl-value {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .symbol-name {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  /* ✅ Table cells — more padding, larger text */
+  td, th {
+    padding: 10px 8px;
+    font-size: 0.9375rem;  /* 15px */
+  }
+
+  /* ✅ Bottom navigation items */
+  .tab-label {
+    font-size: 0.8125rem;  /* 13px */
+  }
+
+  h1 { font-size: 1.625rem; }
+  h2 { font-size: 1.375rem; }
+  h3 { font-size: 1.25rem; }
+  h4 { font-size: 1.125rem; }
+}
+
+/* ───── Safe areas (notch / bottom bar) ───── */
+.safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-area-top    { padding-top: env(safe-area-inset-top); }
+
+/* ───── Utility text sizes ───── */
+.text-lg-custom { font-size: 1.125rem; line-height: 1.6; }
+.text-xl-custom { font-size: 1.25rem;  line-height: 1.6; }
+
+/* ───── Logo ───── */
+.logo-container     { display: flex; align-items: center; justify-content: center; }
+.logo-container img { image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; }
+.app-name-gradient  {
+  background: linear-gradient(135deg, #26a69a 0%, #2962ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ───── Smooth transitions for price changes ───── */
+.price-flash-green {
+  animation: flashGreen 0.4s ease;
+}
+.price-flash-red {
+  animation: flashRed 0.4s ease;
+}
+
+@keyframes flashGreen {
+  0%   { background-color: rgba(0, 200, 83, 0.3); }
+  100% { background-color: transparent; }
+}
+@keyframes flashRed {
+  0%   { background-color: rgba(255, 82, 82, 0.3); }
+  100% { background-color: transparent; }
+}
+
+/* ───── Theme transition (smooth switch) ───── */
+html.dark body,
+html.light body,
+[data-theme="dark"] body,
+[data-theme="light"] body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ───── Force theme colors on common elements ───── */
+[data-theme="light"] .bg-\[\#1a1a27\],
+[data-theme="light"] .bg-\[\#131722\],
+[data-theme="light"] .bg-\[\#1e1e2d\],
+[data-theme="light"] .bg-\[\#151521\],
+[data-theme="light"] .bg-\[\#202636\],
+[data-theme="light"] .bg-\[\#1b1f2a\],
+[data-theme="light"] .bg-\[\#1f2433\] {
+  background-color: var(--mt5-panel) !important;
+}
+
+[data-theme="light"] .text-white,
+[data-theme="light"] .text-gray-100,
+[data-theme="light"] .text-gray-200 {
+  color: var(--mt5-text) !important;
+}
+
+[data-theme="light"] .text-gray-400,
+[data-theme="light"] .text-gray-500 {
+  color: var(--mt5-muted) !important;
+}
+
+[data-theme="light"] .border-\[\#333\],
+[data-theme="light"] .border-\[\#2d3446\],
+[data-theme="light"] .border-gray-700,
+[data-theme="light"] .border-gray-800 {
+  border-color: var(--mt5-border) !important;
+}
+
+[data-theme="light"] .bg-\[\#0d0d14\],
+[data-theme="light"] .bg-\[\#0a0a10\] {
+  background-color: var(--mt5-bg) !important;
+}
